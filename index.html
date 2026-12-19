@@ -131,6 +131,12 @@ alt="پوستر جشن ولادت امام محمد تقی و روز پسر">
 <footer>
 ✨ با آرزوی روزی زیبا، شاد و پربرکت برای دانش‌آموزان عزیز ✨
 </footer>
+ <a id="direct" target="_blank" rel="noopener"
+style="display:inline-block;background:#ffe49a;color:#18284b;
+padding:14px 22px;border-radius:30px;text-decoration:none;
+font-weight:bold;margin:10px;">
+🎬 پخش مستقیم فیلم
+</a>
 
 <script>
 const parts=[
@@ -154,6 +160,7 @@ const title=document.getElementById("partTitle");
 const message=document.getElementById("partMessage");
 const next=document.getElementById("next");
 const play=document.getElementById("play");
+ const direct=document.getElementById("direct");
 const status=document.getElementById("status");
 const effect=document.getElementById("effect");
 const flag=document.getElementById("flag");
@@ -198,6 +205,7 @@ function showPart(){
  message.textContent=p.message;
  player.src=p.file;
  player.load();
+ direct.href=p.file;
  next.style.display="none";
  play.style.display="inline-block";
  play.textContent="▶️ پخش کلیپ";
