@@ -8,84 +8,52 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Tahoma, sans-serif;
- color:white;
- text-align:center;
+ margin:0;font-family:Tahoma,sans-serif;color:white;text-align:center;
  background:linear-gradient(160deg,#071b42,#123c68,#251b50);
- min-height:100vh;
- overflow-x:hidden;
+ min-height:100vh;overflow-x:hidden;
 }
 header{padding:25px 12px 12px}
 h1{color:#ffe49a;text-shadow:0 0 15px #ffd76b;font-size:26px}
 .date{color:#d9ecff;line-height:2;font-size:15px}
 .poster{
- width:92%;max-width:650px;
- border:4px solid #f5d58b;
- border-radius:20px;
- box-shadow:0 0 28px #f8d78a;
- margin:15px auto;
- display:block;
+ width:92%;max-width:650px;border:4px solid #f5d58b;
+ border-radius:20px;box-shadow:0 0 28px #f8d78a;
+ margin:15px auto;display:block;
 }
 .card{
- width:92%;max-width:720px;
- margin:20px auto;
- padding:22px 14px;
- border:1px solid #ffffff55;
- border-radius:22px;
- background:#ffffff12;
- box-shadow:0 8px 30px #0005;
+ width:92%;max-width:720px;margin:20px auto;padding:22px 14px;
+ border:1px solid #ffffff55;border-radius:22px;
+ background:#ffffff12;box-shadow:0 8px 30px #0005;
 }
 h2{color:#ffe49a}
 video{
- width:100%;
- max-height:430px;
- border-radius:15px;
- background:#000;
- margin-top:12px;
+ width:100%;max-height:430px;border-radius:15px;
+ background:#000;margin-top:12px;
 }
-button{
- background:linear-gradient(120deg,#ffe49a,#d99c36);
- color:#18284b;
- border:0;border-radius:30px;
- padding:14px 28px;
- font-size:17px;font-weight:bold;
- margin:18px 5px;
- cursor:pointer;
- box-shadow:0 0 18px #ffdc80;
+button,.direct{
+ display:inline-block;background:linear-gradient(120deg,#ffe49a,#d99c36);
+ color:#18284b;border:0;border-radius:30px;padding:14px 22px;
+ font-size:17px;font-weight:bold;margin:12px 5px;
+ cursor:pointer;box-shadow:0 0 18px #ffdc80;
+ text-decoration:none;
 }
-button:disabled{opacity:.5}
 #next{display:none}
 .message{line-height:2;color:#fff3ce}
-#effect{
- position:fixed;inset:0;
- pointer-events:none;z-index:5;
- overflow:hidden;
-}
+#effect{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
 .snow{
- position:absolute;top:-20px;
- color:white;
- animation:fall linear infinite;
- text-shadow:0 0 8px white;
+ position:absolute;top:-20px;color:white;
+ animation:fall linear infinite;text-shadow:0 0 8px white;
 }
-@keyframes fall{
- to{transform:translateY(110vh) rotate(360deg)}
-}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 .glow{
  position:fixed;inset:0;pointer-events:none;
  background:radial-gradient(circle,#ffe9a055,transparent 65%);
  animation:pulse 3s infinite alternate;
 }
 @keyframes pulse{to{opacity:.25;transform:scale(1.2)}}
-.flag{
- font-size:55px;
- animation:wave 2s infinite ease-in-out;
-}
+.flag{font-size:55px;animation:wave 2s infinite ease-in-out}
 @keyframes wave{50%{transform:rotate(5deg) scale(1.12)}}
-.confetti{
- position:absolute;top:-20px;
- animation:fall 4s linear infinite;
-}
+.confetti{position:absolute;top:-20px;animation:fall 4s linear infinite}
 footer{padding:25px;color:#ffe8b0}
 </style>
 </head>
@@ -101,9 +69,7 @@ footer{padding:25px;color:#ffe8b0}
 ولادت حضرت امام محمد تقی (علیه‌السلام)<br>
 🌷 روز پسر مبارک باد 🌷
 </div>
-<p style="color:#ffe49a;font-size:20px">
-يَا ذَا الْجَلَالِ وَالْإِكْرَامِ
-</p>
+<p style="color:#ffe49a;font-size:20px">يَا ذَا الْجَلَالِ وَالْإِكْرَامِ</p>
 </header>
 
 <img class="poster"
@@ -125,18 +91,18 @@ alt="پوستر جشن ولادت امام محمد تقی و روز پسر">
 <br>
 <button id="play">▶️ پخش کلیپ</button>
 <button id="next">بخش بعدی ⏭️</button>
+
+<br>
+<a id="direct" class="direct" href="video0.mp4" target="_blank" rel="noopener">
+🎬 پخش مستقیم همین فیلم
+</a>
+
 <p id="status" class="message">برای آغاز برنامه، دکمه پخش را بزنید.</p>
 </div>
 
 <footer>
 ✨ با آرزوی روزی زیبا، شاد و پربرکت برای دانش‌آموزان عزیز ✨
 </footer>
- <a id="direct" target="_blank" rel="noopener"
-style="display:inline-block;background:#ffe49a;color:#18284b;
-padding:14px 22px;border-radius:30px;text-decoration:none;
-font-weight:bold;margin:10px;">
-🎬 پخش مستقیم فیلم
-</a>
 
 <script>
 const parts=[
@@ -160,7 +126,7 @@ const title=document.getElementById("partTitle");
 const message=document.getElementById("partMessage");
 const next=document.getElementById("next");
 const play=document.getElementById("play");
- const direct=document.getElementById("direct");
+const direct=document.getElementById("direct");
 const status=document.getElementById("status");
 const effect=document.getElementById("effect");
 const flag=document.getElementById("flag");
@@ -203,6 +169,7 @@ function showPart(){
  clearEffect();
  title.textContent=p.title;
  message.textContent=p.message;
+ player.pause();
  player.src=p.file;
  player.load();
  direct.href=p.file;
@@ -226,7 +193,7 @@ play.onclick=()=>{
   play.style.display="none";
   status.textContent="در حال پخش برنامه...";
  }).catch(()=>{
-  status.textContent="برای پخش، دوباره روی دکمه پخش خود ویدئو بزنید.";
+  status.textContent="پخش انجام نشد. از دکمه پخش خود ویدئو استفاده کنید.";
  });
 };
 
@@ -241,7 +208,7 @@ player.onended=()=>{
 };
 
 player.onerror=()=>{
- status.textContent="فایل ویدئو پیدا نشد. نام فایل را بررسی کنید.";
+ status.textContent="پخش این فایل با مشکل روبه‌رو شد. می‌توانید پخش مستقیم را امتحان کنید.";
 };
 
 next.onclick=()=>{
