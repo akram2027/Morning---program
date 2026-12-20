@@ -5,70 +5,192 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>صبحی دل‌انگیز در دبیرستان موسی خانی</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;font-family:Tahoma,sans-serif;color:white;text-align:center;
+ margin:0;
+ font-family:Tahoma,sans-serif;
+ color:white;
+ text-align:center;
  background:linear-gradient(160deg,#071b42,#123c68,#251b50);
- min-height:100vh;overflow-x:hidden;
+ min-height:100vh;
+ overflow-x:hidden;
 }
+
 header{padding:25px 12px 12px}
-h1{color:#ffe49a;text-shadow:0 0 15px #ffd76b;font-size:26px}
-.date{color:#d9ecff;line-height:2;font-size:15px}
+
+h1{
+ color:#ffe49a;
+ text-shadow:0 0 15px #ffd76b;
+ font-size:26px;
+}
+
+.date{
+ color:#d9ecff;
+ line-height:2;
+ font-size:15px;
+}
+
 .poster{
- width:92%;max-width:650px;border:4px solid #f5d58b;
- border-radius:20px;box-shadow:0 0 28px #f8d78a;
- margin:15px auto;display:block;
+ width:92%;
+ max-width:650px;
+ border:4px solid #f5d58b;
+ border-radius:20px;
+ box-shadow:0 0 28px #f8d78a;
+ margin:15px auto;
+ display:block;
 }
+
 .card{
- width:92%;max-width:720px;margin:20px auto;padding:22px 14px;
- border:1px solid #ffffff55;border-radius:22px;
- background:#ffffff12;box-shadow:0 8px 30px #0005;
+ width:92%;
+ max-width:720px;
+ margin:20px auto;
+ padding:22px 14px;
+ border:1px solid #ffffff55;
+ border-radius:22px;
+ background:#ffffff12;
+ box-shadow:0 8px 30px #0005;
 }
+
 h2{color:#ffe49a}
+
 video{
- width:100%;max-height:430px;border-radius:15px;
- background:#000;margin-top:12px;
+ width:100%;
+ max-height:430px;
+ border-radius:15px;
+ background:#000;
+ margin-top:12px;
 }
+
 button,.direct{
- display:inline-block;background:linear-gradient(120deg,#ffe49a,#d99c36);
- color:#18284b;border:0;border-radius:30px;padding:14px 22px;
- font-size:17px;font-weight:bold;margin:12px 5px;
- cursor:pointer;box-shadow:0 0 18px #ffdc80;
+ display:inline-block;
+ background:linear-gradient(120deg,#ffe49a,#d99c36);
+ color:#18284b;
+ border:0;
+ border-radius:30px;
+ padding:14px 22px;
+ font-size:17px;
+ font-weight:bold;
+ margin:12px 5px;
+ cursor:pointer;
+ box-shadow:0 0 18px #ffdc80;
  text-decoration:none;
 }
-.message{line-height:2;color:#fff3ce}
-#effect{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
-.snow{
- position:absolute;top:-20px;color:white;
- animation:fall linear infinite;text-shadow:0 0 8px white;
+
+.message{
+ line-height:2;
+ color:#fff3ce;
 }
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+
+#effect{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:5;
+ overflow:hidden;
+}
+
+.snow{
+ position:absolute;
+ top:-20px;
+ color:white;
+ animation:fall linear infinite;
+ text-shadow:0 0 8px white;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+
 .glow{
- position:fixed;inset:0;pointer-events:none;
+ position:fixed;
+ inset:0;
+ pointer-events:none;
  background:radial-gradient(circle,#ffe9a055,transparent 65%);
  animation:pulse 3s infinite alternate;
 }
-@keyframes pulse{to{opacity:.25;transform:scale(1.2)}}
-.flag{font-size:55px;animation:wave 2s infinite ease-in-out}
-@keyframes wave{50%{transform:rotate(5deg) scale(1.12)}}
-.confetti{position:absolute;top:-20px;animation:fall 4s linear infinite}
-footer{padding:25px;color:#ffe8b0}
+
+@keyframes pulse{
+ to{opacity:.25;transform:scale(1.2)}
+}
+
+.flag{
+ font-size:55px;
+ animation:wave 2s infinite ease-in-out;
+}
+
+@keyframes wave{
+ 50%{transform:rotate(5deg) scale(1.12)}
+}
+
+.confetti{
+ position:absolute;
+ top:-20px;
+ animation:fall 4s linear infinite;
+}
+
+footer{
+ padding:25px;
+ color:#ffe8b0;
+}
+
+/* بخش پایانی */
+
+.closing{
+ display:none;
+ line-height:2.4;
+ color:#fff3ce;
+ padding:12px 5px;
+}
+
+.closing h2{
+ font-size:23px;
+ margin:12px 0;
+}
+
+.closing p{
+ font-size:18px;
+ margin:18px 0;
+ opacity:0;
+ animation:appear 2s ease forwards;
+}
+
+.closing p:nth-of-type(1){animation-delay:1s}
+.closing p:nth-of-type(2){animation-delay:7s}
+.closing p:nth-of-type(3){animation-delay:18s}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.closing-symbol{
+ font-size:35px;
+ animation:pulse 2s infinite alternate;
+}
+
 </style>
 </head>
+
 <body>
 
 <div id="effect"></div>
 
 <header>
 <h1>🌸 صبحی دل‌انگیز در دبیرستان موسی خانی 🌸</h1>
+
 <div class="date">
 یکشنبه ۲۹ آذر ۱۴۰۵<br>
 ۱۰ رجب ۱۴۴۸<br>
 ولادت حضرت امام محمد تقی (علیه‌السلام)<br>
 🌷 روز پسر مبارک باد 🌷
 </div>
-<p style="color:#ffe49a;font-size:20px">يَا ذَا الْجَلَالِ وَالْإِكْرَامِ</p>
+
+<p style="color:#ffe49a;font-size:20px">
+يَا ذَا الْجَلَالِ وَالْإِكْرَامِ
+</p>
 </header>
 
 <img class="poster"
@@ -76,7 +198,9 @@ src="file_000000008eec82108f7ea7494770d9f9.png"
 alt="پوستر جشن ولادت امام محمد تقی و روز پسر">
 
 <div class="card">
+
 <h2 id="partTitle">🌅 سلام بر صبح</h2>
+
 <p class="message" id="partMessage"></p>
 
 <div id="flag" class="flag" style="display:none">🇮🇷</div>
@@ -85,39 +209,115 @@ alt="پوستر جشن ولادت امام محمد تقی و روز پسر">
 مرورگر شما از پخش ویدئو پشتیبانی نمی‌کند.
 </video>
 
+<!-- سخن پایانی -->
+
+<div id="closing" class="closing">
+
+<h2>🌱 سخنی برای زندگی بهتر</h2>
+
+<p>
+فرزندان عزیزم؛ زیبایی انسان به مهربانی،
+صداقت و احترام اوست.
+</p>
+
+<p>
+بکوشید هر روز بهتر از دیروز باشید،
+دل کسی را نشکنید و با تلاش و امید،
+آینده‌ای روشن برای خود بسازید.
+</p>
+
+<div class="closing-symbol">💛</div>
+
+<p>
+دنیا با قدم‌های کوچک انسان‌های بزرگ،
+زیباتر می‌شود.
 <br>
+🌸 به امید قلب‌هایی مهربان‌تر 🌸
+</p>
+
+</div>
+
+<audio id="piano" preload="auto">
+<source src="https://upload.wikimedia.org/wikipedia/commons/1/12/03may2020-tobefree.mp3" type="audio/mpeg">
+</audio>
+
+<br>
+
 <button id="play">▶️ پخش کلیپ</button>
+
 <button id="next">بخش بعدی ⏭️</button>
 
 <br>
-<a id="direct" class="direct" href="video0.mp4" target="_blank" rel="noopener">
+
+<a id="direct" class="direct"
+href="video0.mp4"
+target="_blank"
+rel="noopener">
 🎬 پخش مستقیم همین فیلم
 </a>
 
-<p id="status" class="message">برای آغاز برنامه، دکمه پخش را بزنید.</p>
+<p id="status" class="message">
+برای آغاز برنامه، دکمه پخش را بزنید.
+</p>
+
 </div>
 
 <footer>
 ✨ با آرزوی روزی زیبا، شاد و پربرکت برای دانش‌آموزان عزیز ✨
+<br><br>
+موسیقی پایانی: 03 May 2020 – Tobias ToBeFree Frei
+<br>
+<a style="color:#ffe49a"
+href="https://creativecommons.org/licenses/by-sa/4.0/"
+target="_blank">
+مجوز موسیقی: CC BY-SA 4.0
+</a>
 </footer>
 
 <script>
+
 const parts=[
- {title:"🌅 سلام بر صبح",file:"video0.mp4",
+
+{
+ title:"🌅 سلام بر صبح",
+ file:"video0.mp4",
  message:"به نام خداوند مهربانی‌ها؛ صبحی سرشار از امید و نشاط آغاز می‌کنیم.",
- effect:"snow"},
- {title:"📖 تلاوت قرآن کریم",file:"video2.mp4",
+ effect:"snow"
+},
+
+{
+ title:"📖 تلاوت قرآن کریم",
+ file:"video2.mp4",
  message:"با آوای دلنشین کلام خدا، دل‌هایمان را نورانی می‌کنیم.",
- effect:"light"},
- {title:"🇮🇷 سرود ملی ایران",file:"video3.mp4",
+ effect:"light"
+},
+
+{
+ title:"🇮🇷 سرود ملی ایران",
+ file:"video3.mp4",
  message:"به احترام میهن عزیزمان، سرود ملی پرافتخار ایران را می‌شنویم.",
- effect:"flag"},
- {title:"🎉 یک روز شاد در دبیرستان",file:"video1.mp4",
+ effect:"flag"
+},
+
+{
+ title:"🎉 یک روز شاد در دبیرستان",
+ file:"video1.mp4",
  message:"با لبخند و انرژی، روزی شاد و خاطره‌انگیز را آغاز می‌کنیم.",
- effect:"party"}
+ effect:"party"
+},
+
+{
+ title:"🌱 سخنی برای زندگی بهتر",
+ file:null,
+ message:"لحظه‌ای برای اندیشیدن...",
+ effect:"light",
+ closing:true
+}
+
 ];
 
 let current=0;
+
 const player=document.getElementById("player");
 const title=document.getElementById("partTitle");
 const message=document.getElementById("partMessage");
@@ -127,90 +327,269 @@ const direct=document.getElementById("direct");
 const status=document.getElementById("status");
 const effect=document.getElementById("effect");
 const flag=document.getElementById("flag");
+const closing=document.getElementById("closing");
+const piano=document.getElementById("piano");
+
+let pianoStarted=false;
 
 function clearEffect(){
+
  effect.innerHTML="";
- document.querySelectorAll(".glow").forEach(x=>x.remove());
+
+ document.querySelectorAll(".glow")
+ .forEach(x=>x.remove());
+
  flag.style.display="none";
+
 }
 
 function makeSnow(){
+
  for(let i=0;i<45;i++){
+
   const s=document.createElement("span");
+
   s.className="snow";
   s.textContent="❄";
+
   s.style.left=Math.random()*100+"%";
   s.style.animationDuration=(4+Math.random()*7)+"s";
   s.style.animationDelay=(-Math.random()*8)+"s";
   s.style.fontSize=(10+Math.random()*17)+"px";
+
   effect.appendChild(s);
+
  }
+
 }
 
 function makeParty(){
+
  const symbols=["🎉","✨","🎈","🌟","🎊"];
+
  for(let i=0;i<28;i++){
+
   const s=document.createElement("span");
+
   s.className="confetti";
   s.textContent=symbols[i%symbols.length];
+
   s.style.left=Math.random()*100+"%";
   s.style.animationDuration=(3+Math.random()*4)+"s";
   s.style.animationDelay=(-Math.random()*5)+"s";
   s.style.fontSize="22px";
+
   effect.appendChild(s);
+
  }
+
+}
+
+function stopPiano(){
+
+ piano.pause();
+
+ piano.currentTime=0;
+
+ piano.volume=0.25;
+
+ pianoStarted=false;
+
 }
 
 function showPart(){
+
  const p=parts[current];
+
  clearEffect();
 
+ stopPiano();
+
+ closing.style.display=p.closing?"block":"none";
+
+ player.style.display=p.closing?"none":"block";
+
  title.textContent=p.title;
+
  message.textContent=p.message;
 
  player.pause();
- player.src=p.file;
- player.load();
 
- direct.href=p.file;
- next.textContent=current===parts.length-1?"بازگشت به آغاز برنامه 🔄":"بخش بعدی ⏭️";
- play.style.display="inline-block";
- status.textContent="برای پخش این بخش، دکمه پخش را بزنید.";
+ if(p.closing){
 
- if(p.effect==="snow") makeSnow();
- if(p.effect==="light"){
-  const glow=document.createElement("div");
-  glow.className="glow";
-  document.body.appendChild(glow);
+  player.removeAttribute("src");
+
+  player.load();
+
+  direct.style.display="none";
+
+  play.textContent="🎹 آغاز سخن پایانی";
+
+ }else{
+
+  player.src=p.file;
+
+  player.load();
+
+  direct.href=p.file;
+
+  direct.style.display="inline-block";
+
+  play.textContent="▶️ پخش کلیپ";
+
  }
- if(p.effect==="flag") flag.style.display="block";
- if(p.effect==="party") makeParty();
+
+ next.textContent=
+ current===parts.length-1
+ ?"بازگشت به آغاز برنامه 🔄"
+ :"بخش بعدی ⏭️";
+
+ play.style.display="inline-block";
+
+ status.textContent=
+ "برای پخش این بخش، دکمه پخش را بزنید.";
+
+ if(p.effect==="snow")makeSnow();
+
+ if(p.effect==="light"){
+
+  const glow=document.createElement("div");
+
+  glow.className="glow";
+
+  document.body.appendChild(glow);
+
+ }
+
+ if(p.effect==="flag")flag.style.display="block";
+
+ if(p.effect==="party")makeParty();
+
+}
+
+async function startClosing(){
+
+ try{
+
+  piano.currentTime=0;
+  piano.volume=0.25;
+
+  await piano.play();
+
+  pianoStarted=true;
+
+  play.style.display="none";
+
+  status.textContent="🌸 در حال پخش سخن پایانی و موسیقی...";
+
+ }catch(error){
+
+  status.textContent=
+  "پخش موسیقی ممکن نشد. اتصال اینترنت را بررسی کنید.";
+
+ }
+
 }
 
 play.onclick=()=>{
- player.play().then(()=>{
-  play.style.display="none";
-  status.textContent="در حال پخش برنامه...";
- }).catch(()=>{
-  status.textContent="پخش انجام نشد. دکمه پخش خود ویدئو را امتحان کنید.";
- });
+
+ if(parts[current].closing){
+
+  startClosing();
+
+ }else{
+
+  player.play().then(()=>{
+
+   play.style.display="none";
+
+   status.textContent="در حال پخش برنامه...";
+
+  }).catch(()=>{
+
+   status.textContent=
+   "پخش انجام نشد. دکمه پخش خود ویدئو را امتحان کنید.";
+
+  });
+
+ }
+
 };
 
 player.onended=()=>{
+
  play.style.display="inline-block";
- status.textContent="این بخش به پایان رسید. برای ادامه دکمه بخش بعدی را بزنید.";
+
+ status.textContent=
+ "این بخش به پایان رسید. برای ادامه دکمه بخش بعدی را بزنید.";
+
 };
 
 player.onerror=()=>{
- status.textContent="بارگذاری ویدئو با مشکل روبه‌رو شد. لینک مستقیم را امتحان کنید.";
+
+ status.textContent=
+ "بارگذاری ویدئو با مشکل روبه‌رو شد. لینک مستقیم را امتحان کنید.";
+
 };
 
+piano.ontimeupdate=()=>{
+
+ if(!pianoStarted)return;
+
+ const remaining=piano.duration-piano.currentTime;
+
+ if(remaining<=5 && remaining>0){
+
+  piano.volume=Math.max(0,0.25*(remaining/5));
+
+ }
+
+ if(piano.currentTime>=45){
+
+  finishClosing();
+
+ }
+
+};
+
+piano.onended=()=>{
+
+ if(pianoStarted){
+
+  finishClosing();
+
+ }
+
+};
+
+function finishClosing(){
+
+ if(!pianoStarted)return;
+
+ piano.pause();
+
+ pianoStarted=false;
+
+ piano.volume=0.25;
+
+ play.style.display="inline-block";
+
+ status.textContent=
+ "🌷 به امید روزهایی روشن‌تر و قلب‌هایی مهربان‌تر!";
+
+}
+
 next.onclick=()=>{
+
  current=(current+1)%parts.length;
+
  showPart();
+
 };
 
 showPart();
+
 </script>
+
 </body>
 </html>
