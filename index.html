@@ -37,7 +37,6 @@ button,.direct{
  cursor:pointer;box-shadow:0 0 18px #ffdc80;
  text-decoration:none;
 }
-#next{display:none}
 .message{line-height:2;color:#fff3ce}
 #effect{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
 .snow{
@@ -78,9 +77,7 @@ alt="پوستر جشن ولادت امام محمد تقی و روز پسر">
 
 <div class="card">
 <h2 id="partTitle">🌅 سلام بر صبح</h2>
-<p class="message" id="partMessage">
-به نام خداوند مهربانی‌ها؛ صبحی سرشار از امید و نشاط آغاز می‌کنیم.
-</p>
+<p class="message" id="partMessage"></p>
 
 <div id="flag" class="flag" style="display:none">🇮🇷</div>
 
@@ -167,16 +164,18 @@ function makeParty(){
 function showPart(){
  const p=parts[current];
  clearEffect();
+
  title.textContent=p.title;
  message.textContent=p.message;
+
  player.pause();
  player.src=p.file;
  player.load();
+
  direct.href=p.file;
- next.style.display="none";
+ next.textContent=current===parts.length-1?"بازگشت به آغاز برنامه 🔄":"بخش بعدی ⏭️";
  play.style.display="inline-block";
- play.textContent="▶️ پخش کلیپ";
- status.textContent="برای پخش این بخش، دکمه را بزنید.";
+ status.textContent="برای پخش این بخش، دکمه پخش را بزنید.";
 
  if(p.effect==="snow") makeSnow();
  if(p.effect==="light"){
@@ -193,29 +192,22 @@ play.onclick=()=>{
   play.style.display="none";
   status.textContent="در حال پخش برنامه...";
  }).catch(()=>{
-  status.textContent="پخش انجام نشد. از دکمه پخش خود ویدئو استفاده کنید.";
+  status.textContent="پخش انجام نشد. دکمه پخش خود ویدئو را امتحان کنید.";
  });
 };
 
 player.onended=()=>{
- play.style.display="none";
- if(current<parts.length-1){
-  next.style.display="inline-block";
-  status.textContent="این بخش به پایان رسید. برای ادامه آماده‌اید؟";
- }else{
-  status.textContent="🌺 برنامه صبحگاهی به پایان رسید. روزتان سرشار از شادی و موفقیت! 🌺";
- }
+ play.style.display="inline-block";
+ status.textContent="این بخش به پایان رسید. برای ادامه دکمه بخش بعدی را بزنید.";
 };
 
 player.onerror=()=>{
- status.textContent="پخش این فایل با مشکل روبه‌رو شد. می‌توانید پخش مستقیم را امتحان کنید.";
+ status.textContent="بارگذاری ویدئو با مشکل روبه‌رو شد. لینک مستقیم را امتحان کنید.";
 };
 
 next.onclick=()=>{
- if(current<parts.length-1){
-  current++;
-  showPart();
- }
+ current=(current+1)%parts.length;
+ showPart();
 };
 
 showPart();
